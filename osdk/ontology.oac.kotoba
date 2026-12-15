@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5914
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cinemaprojectionops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5914")
+  (:iri-base "https://itonami.cloud/ns/cinema-projection-ops#")
+
+  (class :cinema-projection-ops/ScreeningRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:cinema-projection-ops/DomainGovernedArtifact])
+    (:primary-key :cinema-projection-ops/entityId)
+    (:required [:cinema-projection-ops/entityId :cinema-projection-ops/filmTitle :cinema-projection-ops/screeningRoom :cinema-projection-ops/scheduledStart :cinema-projection-ops/scheduledEnd :cinema-projection-ops/isVerified :cinema-projection-ops/ageRating])
+    (:invariant "A ProjectionOperation is only admissible if its linked ScreeningRecord has isVerified = true.")
+    (:meaning "Hard governor check ensuring target screening exists and is verified before any operation is accepted."))
+
+  (class :cinema-projection-ops/ProjectionOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:cinema-projection-ops/DomainGovernedArtifact])
+    (:primary-key :cinema-projection-ops/entityId)
+    (:required [:cinema-projection-ops/entityId :cinema-projection-ops/operationType :cinema-projection-ops/effect :cinema-projection-ops/submittedAt :cinema-projection-ops/operatorId :cinema-projection-ops/confidenceScore])
+    (:invariant "A ProjectionOperation is only admissible if its effect property equals 'propose'.")
+    (:meaning "Hard governor check restricting admissible operations to propose-effect only."))
+
+  (class :cinema-projection-ops/PatronSafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:cinema-projection-ops/DomainGovernedArtifact])
+    (:primary-key :cinema-projection-ops/entityId)
+    (:required [:cinema-projection-ops/entityId :cinema-projection-ops/concernType :cinema-projection-ops/severity :cinema-projection-ops/reportedAt :cinema-projection-ops/isResolved :cinema-projection-ops/affectedScreeningRoom])
+    (:invariant "This actor never directly finalizes a PatronSafetyConcern resolution nor actuates projection/booth equipment or fire/life-safety systems, re")
+    (:meaning "Permanent structural block preventing this actor from finalizing patron-safety-authority decisions or actuating equipment."))
+
+  (class :cinema-projection-ops/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:cinema-projection-ops/DomainGovernedArtifact])
+    (:primary-key :cinema-projection-ops/entityId)
+    (:required [:cinema-projection-ops/entityId :cinema-projection-ops/decisionOutcome :cinema-projection-ops/decidedAt :cinema-projection-ops/governorId :cinema-projection-ops/rationale :cinema-projection-ops/isFinal])
+    (:invariant "Every ProjectionOperation must pass through AdvisorAssessment and GovernorDecision before reaching a terminal state.")
+    (:meaning "Structured oversight pipeline: proposal → advise → govern → decide → commit|hold|escalate."))
+
+  (class :cinema-projection-ops/PrintDeliveryCoordination
+    (:extends [:kotoba/Resource])
+    (:implements [:cinema-projection-ops/DomainGovernedArtifact])
+    (:primary-key :cinema-projection-ops/entityId)
+    (:required [:cinema-projection-ops/entityId :cinema-projection-ops/printIdentifier :cinema-projection-ops/deliveryStatus :cinema-projection-ops/expectedDeliveryDate :cinema-projection-ops/carrierName])
+    (:invariant "A ProjectionOperation's operationType must be one of: log-screening-record, schedule-screening-operation, coordinate-print-delivery, flag-pa")
+    (:meaning "Enumeration constraint limiting admissible operation types to the four defined proposals."))
+
+  (class :cinema-projection-ops/AdvisorAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:cinema-projection-ops/DomainGovernedArtifact])
+    (:primary-key :cinema-projection-ops/entityId)
+    (:required [:cinema-projection-ops/entityId :cinema-projection-ops/assessmentText :cinema-projection-ops/riskLevel :cinema-projection-ops/assessedAt :cinema-projection-ops/recommendation])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An advisory assessment produced by the cinema-ops advisor for a proposed operation."))
+
+  (relation :cinema-projection-ops/screeningHasProjectionOperation
+    (:from :cinema-projection-ops/ScreeningRecord)
+    (:to :cinema-projection-ops/ProjectionOperation)
+    (:foreign-key :cinema-projection-ops/entityId))
+
+  (relation :cinema-projection-ops/projectionOperationReceivedGovernorDecision
+    (:from :cinema-projection-ops/ProjectionOperation)
+    (:to :cinema-projection-ops/GovernorDecision)
+    (:foreign-key :cinema-projection-ops/entityId))
+
+  (relation :cinema-projection-ops/projectionOperationHasAdvisorAssessment
+    (:from :cinema-projection-ops/ProjectionOperation)
+    (:to :cinema-projection-ops/AdvisorAssessment)
+    (:foreign-key :cinema-projection-ops/entityId))
+
+  (relation :cinema-projection-ops/screeningRoomHasPatronSafetyConcern
+    (:from :cinema-projection-ops/ScreeningRecord)
+    (:to :cinema-projection-ops/PatronSafetyConcern)
+    (:foreign-key :cinema-projection-ops/entityId))
+
+  (relation :cinema-projection-ops/projectionOperationCoordinatesPrintDelivery
+    (:from :cinema-projection-ops/ProjectionOperation)
+    (:to :cinema-projection-ops/PrintDeliveryCoordination)
+    (:foreign-key :cinema-projection-ops/entityId))
+
+  (action :cinema-projection-ops/log-screening-record
+    (:target :cinema-projection-ops/ScreeningRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a screening record in the store with verification status."))
+
+  (action :cinema-projection-ops/schedule-screening-operation
+    (:target :cinema-projection-ops/ProjectionOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a new projection operation proposal linked to a screening record."))
+
+  (action :cinema-projection-ops/coordinate-print-delivery
+    (:target :cinema-projection-ops/PrintDeliveryCoordination)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate or update a physical film print delivery coordination record."))
+
+  (action :cinema-projection-ops/flag-patron-safety-concern
+    (:target :cinema-projection-ops/PatronSafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a patron safety concern for governor review and escalation."))
+
+  (action :cinema-projection-ops/render-governor-decision
+    (:target :cinema-projection-ops/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce a governor decision (commit, hold, or escalate) on a proposed operation."))
+
+  (action :cinema-projection-ops/produce-advisor-assessment
+    (:target :cinema-projection-ops/AdvisorAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate an advisory assessment with risk level and recommendation for an operation."))
+
+)

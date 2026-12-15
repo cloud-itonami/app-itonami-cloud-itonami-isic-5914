@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-591-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5914",
+  "ontologySha256": "90f7a7060bcdbdb69ca14efe1458cb6d2e4d3c40181ab01c2acbde9b27bf1c01",
+  "ontologyMetadataSha256": "9186fcb4a525ecab17ee474a74c9d581fd7e70fc6f10b5732d1945725b80696d",
+  "sdkTreeSha256": "f38b0e149f9533aa4430c8daab94d62633a2f9bcdd6a5c55aae2acb3a64fab93",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d3955899356fd8078339a00087b4aa8096e4e80b61061ac29e80e668de0c56b2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3d43513c973861d37dd3cffb7889b1a4ef1e5d3035d061bc39245f74a11c8483"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f44df18b5049e774be1b231e86c71799d271ba537e56a972fb32297a56ad3ff5"
+    },
+    {
+      "path": "sdk/ontology/actions/coordinatePrintDelivery.ts",
+      "sha256": "4df8dd820189626b17bf5305a0229db2d5a692229ae4b0c13e52cbe1e6a38fcb"
+    },
+    {
+      "path": "sdk/ontology/actions/flagPatronSafetyConcern.ts",
+      "sha256": "8dbd51a2aaaa1ed54831f5121849af1afeba8eafba178ef6bdc9dcdcf79bbb51"
+    },
+    {
+      "path": "sdk/ontology/actions/logScreeningRecord.ts",
+      "sha256": "740ede9067c54b94b0c059f15e91794bc5742ca4aa4777eb6e7c08e178ea6a66"
+    },
+    {
+      "path": "sdk/ontology/actions/produceAdvisorAssessment.ts",
+      "sha256": "80be78f6b0c2bf0c84bc9368ad011563ff5bfcae2bbfee771974abe86367a768"
+    },
+    {
+      "path": "sdk/ontology/actions/renderGovernorDecision.ts",
+      "sha256": "4e58e659bfaf0ffda0f3d34ffc6856c1e64201610ca304dfa42e80575b206388"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleScreeningOperation.ts",
+      "sha256": "918dce9fd53b681b07e0a21a23dbc1a98ea1220253a089a34e2e520217d02998"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0195f304ad600bb39a0b7f1e2e8bafaecdb7e4098f3af98b37de21746d572bcf"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "dd2ea78f7ffe8270e20ec90547674b4889d1076d112f9c18b60f763b43a8f725"
+    },
+    {
+      "path": "sdk/ontology/objects/AdvisorAssessment.ts",
+      "sha256": "2b1b0b5ea878426de8428f3a849bfabca3ef16d5b573a3e24f2b5a3cad4f234d"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "02fe5a4aa1a93b52c941b622331e2e4a76cb40994d5a537d231a6ab9b6a05b2e"
+    },
+    {
+      "path": "sdk/ontology/objects/PatronSafetyConcern.ts",
+      "sha256": "d6156b21873bea89ae278adeb9a79fc8908c23a0df9eb3e4fa82ddbb904a623f"
+    },
+    {
+      "path": "sdk/ontology/objects/PrintDeliveryCoordination.ts",
+      "sha256": "7ed77f77136fe8e5d3cd4a222c9bb82ac4703cab5453d581f8dcbc5292d8fcdc"
+    },
+    {
+      "path": "sdk/ontology/objects/ProjectionOperation.ts",
+      "sha256": "5de7e48efd8d824fcffca3d07607f1d3caf3aa2c4be2fba7cb62758e6d7d085a"
+    },
+    {
+      "path": "sdk/ontology/objects/ScreeningRecord.ts",
+      "sha256": "2a79f426e476a1f099c692aeaaad66daa36bcd141a904d68d2c35a0113f32624"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
